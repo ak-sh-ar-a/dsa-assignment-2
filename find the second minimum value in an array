@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <limits.h>
+
+int main() {
+    int n, i;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    int arr[n];
+    printf("Enter %d elements:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    int firstMin = INT_MAX;
+    int secondMin = INT_MAX;
+
+    for (i = 0; i < n; i++) {
+        if (arr[i] < firstMin) {
+            secondMin = firstMin; // Update second min
+            firstMin = arr[i];    // Update first min
+        } 
+        else if (arr[i] > firstMin && arr[i] < secondMin) {
+            secondMin = arr[i]; // Update second min
+        }
+    }
+
+    if (secondMin == INT_MAX)
+        printf("There is no second minimum element.\n");
+    else
+        printf("The second minimum element is: %d\n", secondMin);
+
+    return 0;
+}
